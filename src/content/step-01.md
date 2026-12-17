@@ -1,9 +1,6 @@
 # Getting Started
 
-Edit the code on the right — the preview updates live.
 
-Each step has a small task. Try it yourself first, and click **Show me!** if you get stuck.
-
-> **Your task**
+> **Task**
 >
-> Change the `<h1>` text, then click **Next**.
+> Try to change the `<h1>` text .

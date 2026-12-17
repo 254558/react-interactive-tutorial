@@ -1,11 +1,9 @@
 # List Rendering
 
-Use `map()` to render arrays, and give each item a unique `key`:
-
 ```jsx
 {fruits.map((fruit) => <li key={fruit.id}>{fruit.name}</li>)}
 ```
 
-> **Your task**
+> **Task**
 >
-> Render `fruits` as a list showing each name and price, with `key={fruit.id}`.
+> Render `fruits` with name and price, using `key={fruit.id}`.

@@ -1,0 +1,31 @@
+export const uiText = {
+  en: {
+    step: 'Step',
+    prev: 'Prev',
+    next: 'Next',
+    show: 'Show me!',
+    reset: 'Reset',
+    done: 'All done',
+    preview: 'Preview',
+    live: 'Live',
+    error: 'Error',
+    errorTitle: 'Something went wrong',
+    errorTip:
+      'Check that your brackets and quotes are balanced, and that nothing is misspelled.',
+    docTitle: 'React Interactive Tutorial',
+  },
+  zh: {
+    step: '步骤',
+    prev: '上一步',
+    next: '下一步',
+    show: '显示答案',
+    reset: '重置',
+    done: '全部完成',
+    preview: '预览',
+    live: '实时',
+    error: '错误',
+    errorTitle: '代码出了点问题',
+    errorTip: '检查一下括号、引号是否成对，有没有拼写错误。',
+    docTitle: 'React 互动教程',
+  },
+}

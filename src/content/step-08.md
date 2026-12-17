@@ -1,16 +1,12 @@
 # Components & Props
 
-Components are functions that receive `props`:
-
 ```jsx
 function Welcome({ name }) {
   return <p>Welcome, {name}!</p>
 }
-
-<Welcome name="Alice" />
 ```
 
-> **Your task**
+> **Task**
 >
-> 1. Accept `name` in `Welcome` and render it
+> 1. Add `name` to `Welcome`
 > 2. Render `<Welcome name="Alice" />` and `<Welcome name="Bob" />`

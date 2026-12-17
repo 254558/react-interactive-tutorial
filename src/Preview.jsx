@@ -1,6 +1,8 @@
 import { Component, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { TriangleAlert } from 'lucide-react'
 import { compileUserCode } from './compiler'
+import { uiText } from './i18n'
 
 class PreviewErrorBoundary extends Component {
   state = { error: null }
@@ -15,28 +17,30 @@ class PreviewErrorBoundary extends Component {
 
   render() {
     if (this.state.error) {
-      return <ErrorPanel error={this.state.error} />
+      return <ErrorPanel error={this.state.error} lang={this.props.lang} />
     }
     return this.props.children
   }
 }
 
-function ErrorPanel({ error }) {
+function ErrorPanel({ error, lang }) {
+  const t = uiText[lang]
   return (
     <div className="error-panel" role="alert">
-      <div className="error-title">Something went wrong 😵</div>
+      <div className="error-title">
+        <TriangleAlert size={15} aria-hidden="true" />
+        {t.errorTitle}
+      </div>
       <pre className="error-message">{error?.message || String(error)}</pre>
-      <p className="error-tip">
-        Check that your brackets and quotes are balanced, and that nothing is
-        misspelled.
-      </p>
+      <p className="error-tip">{t.errorTip}</p>
     </div>
   )
 }
 
-export default function Preview({ code }) {
+export default function Preview({ code, lang }) {
   const [debouncedCode, setDebouncedCode] = useState(code)
   const containerRef = useRef(null)
+  const t = uiText[lang]
 
   // Wait a moment after typing stops before compiling, so we don't re-render on every keystroke
   useEffect(() => {
@@ -59,7 +63,7 @@ export default function Preview({ code }) {
     const root = createRoot(container)
     const UserApp = compiled.App
     root.render(
-      <PreviewErrorBoundary>
+      <PreviewErrorBoundary lang={lang}>
         <UserApp />
       </PreviewErrorBoundary>,
     )
@@ -85,22 +89,22 @@ export default function Preview({ code }) {
       container.removeEventListener('submit', handleSubmit)
       root.unmount()
     }
-  }, [compiled])
+  }, [compiled, lang])
 
   return (
     <div className="preview">
       <div className="preview-bar">
         <span className="preview-title">
           <span className={`preview-dot ${compiled.error ? 'is-error' : ''}`} />
-          Preview
+          {t.preview}
         </span>
         <span className={`preview-status ${compiled.error ? 'is-error' : ''}`}>
-          {compiled.error ? 'Error' : 'Live'}
+          {compiled.error ? t.error : t.live}
         </span>
       </div>
       <div className="preview-body">
         {compiled.error ? (
-          <ErrorPanel error={compiled.error} />
+          <ErrorPanel error={compiled.error} lang={lang} />
         ) : (
           <div className="preview-content" ref={containerRef} />
         )}

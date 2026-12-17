@@ -1,13 +1,11 @@
 # Conditional Rendering
 
-Use JavaScript conditions in JSX:
-
 ```jsx
 {isLoggedIn ? <p>Welcome back</p> : <p>Please log in</p>}
-{unread > 0 && <p>You have {unread} unread messages</p>}
+{unread > 0 && <p>{unread} unread</p>}
 ```
 
-> **Your task**
+> **Task**
 >
-> 1. Show "Welcome back! 👋" when `isLoggedIn` is `true`, otherwise "Please log in 🔐"
+> 1. Show "Welcome back! " or "Please log in " based on `isLoggedIn`
 > 2. Show the unread line only when `unread > 0`

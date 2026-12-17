@@ -61,4 +61,6 @@ a {
 
 button {
   font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
 }
