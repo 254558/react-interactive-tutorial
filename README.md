@@ -4,7 +4,7 @@ An in-browser interactive React tutorial inspired by the [official Vue interacti
 
 ## Features
 
-- **11 steps**: from JSX, declarative rendering, attribute binding, conditional/list rendering, event handling, and form binding, to components & props, callback props, `useEffect`, and a final todo list exercise.
+- **18 steps**: JSX, declarative rendering, attribute binding, conditional/list rendering, event handling, form binding, components & props, callback props, `useEffect`, and a todo list exercise, plus advanced steps on `useRef`, composition (`children`), Context, `useReducer`, custom hooks, data fetching, and `useMemo`.
 - **Live preview**: edit `App.jsx` and Babel compiles the JSX in the browser and renders it instantly.
 - **Reference answers**: every exercise has a `Show me!` button to reveal/reset the solution.
 - **Progress saved**: visited steps and per-step code drafts are stored in `localStorage`, so a refresh won't lose your work.
@@ -22,7 +22,7 @@ npm run dev
 
 ```
 src/
-  content/step-01.md … step-11.md   Lesson text for each step (Markdown)
+  content/step-01.md … step-18.md (EN) + content/zh/)   Lesson text for each step (Markdown)
   steps.js                          Step list, starter code, and solutions
   compiler.js                       In-browser JSX compilation (Babel standalone)
   Preview.jsx                       Renders the compiled component + error boundary

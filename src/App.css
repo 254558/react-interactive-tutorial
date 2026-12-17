@@ -42,16 +42,18 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border: 1px solid transparent;
   background: var(--bg-raised);
   font-size: 13px;
+  font-weight: 500;
   color: var(--text);
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .step-menu-button:hover {
-  background: #30363d;
+  background: var(--bg-hover);
 }
 
 .step-menu-count {
@@ -71,7 +73,8 @@
   list-style: none;
   background: var(--bg-soft);
   border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.8);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   z-index: 30;
 }
 
@@ -82,6 +85,7 @@
   padding: 6px 8px;
   text-decoration: none;
   font-size: 13.5px;
+  color: var(--text);
 }
 
 .step-menu-item:hover {
@@ -89,9 +93,8 @@
 }
 
 .step-menu-item.active {
-  color: var(--accent);
-  font-weight: 600;
-  background: var(--accent-soft);
+  color: #fff;
+  background: #094771;
 }
 
 .step-menu-number {
@@ -102,7 +105,7 @@
 }
 
 .step-menu-item.active .step-menu-number {
-  color: var(--accent);
+  color: #fff;
 }
 
 /* Lesson text */
@@ -118,7 +121,7 @@
   line-height: 1.3;
   letter-spacing: -0.02em;
   margin: 0 0 12px;
-  color: var(--text);
+  color: var(--text-strong);
 }
 
 .doc p {
@@ -126,7 +129,7 @@
 }
 
 .doc strong {
-  color: var(--text);
+  color: var(--text-strong);
   font-weight: 600;
 }
 
@@ -138,14 +141,16 @@
   font-family: var(--font-mono);
   font-size: 0.86em;
   padding: 1px 5px;
-  background: rgba(110, 118, 129, 0.25);
-  color: var(--text);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d4;
   white-space: nowrap;
 }
 
 .doc pre {
   margin: 0 0 14px;
   padding: 12px 14px;
+  border-radius: 2px;
   background: var(--code-bg);
   border: 1px solid var(--border-muted);
   overflow-x: auto;
@@ -196,13 +201,14 @@
 }
 
 .show-btn {
-  padding: 7px 14px;
-  border: 1px solid rgba(240, 246, 252, 0.1);
+  padding: 5px 14px;
+  border: 1px solid transparent;
   background: var(--btn-primary);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .show-btn:hover {
@@ -212,16 +218,10 @@
 .show-btn.is-showing {
   background: var(--bg-raised);
   color: var(--text);
-  border-color: var(--border);
 }
 
 .show-btn.is-showing:hover {
-  background: #30363d;
-}
-
-.hint-text {
-  font-size: 12.5px;
-  color: var(--muted);
+  background: var(--bg-hover);
 }
 
 /* Prev / Next */
@@ -239,22 +239,25 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 10px;
-  font-size: 14px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  color: var(--muted);
+  color: var(--text);
   user-select: none;
   -webkit-user-select: none;
+  transition: background 0.15s;
 }
 
 .nav-link:hover {
   background: var(--bg-raised);
-  color: var(--text);
+  color: var(--text-strong);
 }
 
 .nav-link.next {
-  padding: 8px 16px;
+  padding: 6px 14px;
   background: var(--btn-primary);
   color: #fff;
 }
@@ -269,7 +272,7 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -323,37 +326,11 @@
   color: var(--danger);
 }
 
-/* Inline diff: added lines in green, removed lines in red */
-.editor-wrap .cm-line.cm-changedLine {
-  background: rgba(46, 160, 67, 0.16) !important;
-  box-shadow: inset 3px 0 0 var(--success);
-}
-
-.editor-wrap .cm-insertedLine,
-.editor-wrap .cm-changedText,
-.editor-wrap .cm-deletedChunk .cm-deletedText {
-  background: transparent !important;
-  text-decoration: none;
-}
-
-.editor-wrap .cm-deletedChunk {
-  background: rgba(248, 81, 73, 0.15);
-  box-shadow: inset 3px 0 0 var(--danger);
-  margin: 0;
-  padding: 0 0 0 6px;
-}
-
-.editor-wrap .cm-deletedChunk .cm-deletedLine {
-  color: var(--danger-text);
-}
-
-.editor-wrap .cm-deletedChunk .cm-deletedLine del {
-  text-decoration: none;
-}
-
 .lang-switch {
   display: inline-flex;
   border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .lang-switch button {
@@ -361,17 +338,20 @@
   background: transparent;
   color: var(--muted);
   font-size: 12px;
-  padding: 3px 8px;
+  font-weight: 500;
+  padding: 3px 10px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .lang-switch button:hover {
-  color: var(--text);
+  color: var(--text-strong);
+  background: var(--bg-raised);
 }
 
 .lang-switch button.active {
-  background: var(--bg-raised);
-  color: var(--text);
+  background: var(--btn-primary);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -394,6 +374,34 @@
 .editor-wrap .cm-scroller {
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+/* Inline diff: added lines in green, removed lines in red */
+.editor-wrap .cm-line.cm-changedLine {
+  background: rgba(156, 204, 44, 0.15) !important;
+  box-shadow: inset 3px 0 0 var(--success);
+}
+
+.editor-wrap .cm-insertedLine,
+.editor-wrap .cm-changedText,
+.editor-wrap .cm-deletedChunk .cm-deletedText {
+  background: transparent !important;
+  text-decoration: none;
+}
+
+.editor-wrap .cm-deletedChunk {
+  background: rgba(244, 71, 71, 0.14);
+  box-shadow: inset 3px 0 0 var(--danger);
+  margin: 0;
+  padding: 0 0 0 6px;
+}
+
+.editor-wrap .cm-deletedChunk .cm-deletedLine {
+  color: var(--danger-text);
+}
+
+.editor-wrap .cm-deletedChunk .cm-deletedLine del {
+  text-decoration: none;
 }
 
 /* Preview */
@@ -460,6 +468,13 @@
 .preview-content h1 {
   font-size: 20px;
   margin: 0 0 10px;
+  color: var(--text-strong);
+}
+
+.preview-content h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: var(--text-strong);
 }
 
 .preview-content p {
@@ -481,17 +496,19 @@
 
 .preview-content button {
   font: inherit;
-  font-size: 14px;
-  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 14px;
   margin-right: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid transparent;
   background: var(--bg-raised);
   color: var(--text);
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .preview-content button:hover:not(:disabled) {
-  background: #30363d;
+  background: var(--bg-hover);
 }
 
 .preview-content button:disabled {
@@ -503,7 +520,7 @@
   border: none;
   font-weight: 600;
   padding: 8px 16px;
-  color: #0d1117;
+  color: #1e1e1e;
 }
 
 .preview-content button.color-btn:hover:not(:disabled) {
@@ -513,13 +530,15 @@
 
 .preview-content input:not([type='checkbox']) {
   font: inherit;
-  font-size: 14px;
-  padding: 7px 10px;
+  font-size: 13px;
+  padding: 5px 10px;
   margin-right: 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: #3c3c3c;
+  border: 1px solid #3c3c3c;
+  border-radius: 2px;
   color: var(--text);
   outline: none;
+  transition: border-color 0.15s;
 }
 
 .preview-content input::placeholder {
@@ -527,7 +546,7 @@
 }
 
 .preview-content input:not([type='checkbox']):focus {
-  border-color: var(--accent);
+  border-color: #007fd4;
 }
 
 .preview-content form {
@@ -539,7 +558,6 @@
 .preview-content form button {
   margin-right: 0;
   background: var(--btn-primary);
-  border-color: rgba(240, 246, 252, 0.1);
   color: #fff;
 }
 
@@ -592,7 +610,7 @@
   font-weight: 600;
   font-size: 13.5px;
   margin-bottom: 6px;
-  color: #ff7b72;
+  color: var(--danger-text);
 }
 
 .error-message {
@@ -607,7 +625,7 @@
 .error-tip {
   margin: 0;
   font-size: 12.5px;
-  color: var(--danger);
+  color: var(--muted);
 }
 
 /* Narrow screens */

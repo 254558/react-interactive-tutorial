@@ -1,3 +1,5 @@
+import { advancedCodeByStep } from './stepsAdvanced'
+
 const descriptionModules = {
   en: import.meta.glob('./content/step-*.md', {
     query: '?raw',
@@ -1065,7 +1067,7 @@ function buildSteps(lang) {
       const id = file.match(/step-\d+/)[0]
       const description = modules[file].trim()
       const titleMatch = description.match(/^#\s+(.+)$/m)
-      const code = codeByStep[lang][id]
+      const code = codeByStep[lang][id] ?? advancedCodeByStep[lang][id]
       return {
         id,
         title: titleMatch ? titleMatch[1].trim() : id,

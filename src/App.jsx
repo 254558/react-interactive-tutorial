@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CodeMirror from '@uiw/react-codemirror'
 import { javascript } from '@codemirror/lang-javascript'
 import { EditorView } from '@codemirror/view'
-import { githubDark } from '@uiw/codemirror-theme-github'
+import { vscodeDark } from '@uiw/codemirror-theme-vscode'
 import { unifiedMergeView } from '@codemirror/merge'
 import { marked } from 'marked'
 import { ArrowLeft, ArrowRight, PartyPopper } from 'lucide-react'
@@ -379,7 +379,7 @@ export default function App() {
             <CodeMirror
               value={code}
               height="100%"
-              theme={githubDark}
+              theme={vscodeDark}
               extensions={editorExtensions}
               onChange={handleCodeChange}
               basicSetup={{

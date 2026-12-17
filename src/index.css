@@ -1,31 +1,31 @@
 :root {
-  /* GitHub Dark palette */
-  --bg: #0d1117;
-  --bg-soft: #161b22;
-  --bg-raised: #21262d;
-  --text: #e6edf3;
-  --text-body: #c9d1d9;
-  --muted: #8b949e;
-  --faint: #6e7681;
-  --border: #30363d;
-  --border-muted: #21262d;
-  --accent: #58a6ff;
-  --accent-emphasis: #1f6feb;
-  --accent-hover: #388bfd;
-  --accent-soft: rgba(56, 139, 253, 0.15);
-  --code-bg: #161b22;
-  --btn-primary: #238636;
-  --btn-primary-hover: #2ea043;
-  --success: #3fb950;
-  --danger: #f85149;
-  --danger-text: #ffa198;
-  --danger-bg: rgba(248, 81, 73, 0.1);
-  --danger-border: rgba(248, 81, 73, 0.4);
+  /* VS Code Dark+ palette */
+  --bg: #1e1e1e;
+  --bg-soft: #252526;
+  --bg-raised: #3a3d41;
+  --bg-hover: #45494e;
+  --text: #cccccc;
+  --text-strong: #e7e7e7;
+  --text-body: #c5c5c5;
+  --muted: #9d9d9d;
+  --faint: #858585;
+  --border: #3c3c3c;
+  --border-muted: #2d2d30;
+  --accent: #4daafc;
+  --accent-emphasis: #007acc;
+  --accent-soft: rgba(14, 99, 156, 0.25);
+  --code-bg: #252526;
+  --btn-primary: #0e639c;
+  --btn-primary-hover: #1177bb;
+  --success: #73c991;
+  --danger: #f14c4c;
+  --danger-text: #f48771;
+  --danger-bg: rgba(244, 135, 113, 0.12);
+  --danger-border: rgba(244, 135, 113, 0.35);
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica,
-    Arial, sans-serif;
-  --font-mono:
-    'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
   color-scheme: dark;
 }
 
@@ -63,4 +63,7 @@ button {
   font-family: inherit;
   user-select: none;
   -webkit-user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 2px;
 }
